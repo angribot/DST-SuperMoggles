@@ -32,7 +32,7 @@ changelog = zheng(
 - Ghost Vision Filter supports Nightshade Nostrum
 - Nightberry Filter now also removes the color filter and looping sound
 - New option: Woodie's Wereform Filter
-- New option: Insanity and Enlightenment Visuals
+- New option: Sanity Visuals
 - Enlightenment Sounds now also removes the sound of becoming enlightened
 - New options: Goggles, Horizon Expandinator, Inspectacles, and Premier Gardeneer Hat
 ]]
@@ -103,7 +103,7 @@ configuration_options = {
 			{ description = zheng("无滤镜", "No Filter"), data = "none" },
 			{
 				description = zheng("白天提醒", "Daytime Reminder"),
-				hover = zheng("无滤镜，但白天和满月保留白屏，提醒你摘下", "No filter, but day and full moon stay white to remind you to take them off."),
+				hover = zheng("白天和满月保留白屏，提醒你摘下", "Stays white in daylight so you remember to take them off."),
 				data = "remind",
 			},
 			GLOBAL_FILTER,
@@ -134,7 +134,7 @@ configuration_options = {
 	AddTitle(zheng("新设置：理智效果", "New: Sanity Effects")),
 	{
 		name = "insanity_effects",
-		label = zheng("低理智与启蒙画面", "Insanity and Enlightenment Visuals"),
+		label = zheng("低理智与启蒙画面", "Sanity Visuals"),
 		hover = zheng("包括调色和画面扭曲", "Includes color filters and screen distortion."),
 		options = remove_or_keep,
 		default = "remove",

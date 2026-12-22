@@ -18,7 +18,7 @@ Set **Settings Version** to New to use the settings below. The old settings rema
 
 ### Sanity Effects
 
-- **Insanity and Enlightenment Visuals** — Color filters and screen distortion.
+- **Sanity Visuals** — Color filters and screen distortion from insanity and enlightenment.
 - **Insanity Border**
 - **Insanity Sounds**
 - **Enlightenment Sounds**
