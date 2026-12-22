@@ -43,7 +43,140 @@ if not folder_name:find("workshop-") then
 end
 
 priority = -32768
+local function AddTitle(title)
+	return {
+		name = title,
+		options = { { description = "", data = false } },
+		default = false,
+	}
+end
+
+local KEEP = { description = zheng("不修改", "Keep"), data = "keep" }
+local GLOBAL_FILTER = { description = zheng("全局设置", "Global Filter"), data = "global" }
+
+local global_or_keep = { GLOBAL_FILTER, KEEP }
+local remove_or_keep = {
+	{ description = zheng("移除", "Remove"), data = "remove" },
+	KEEP,
+}
+
 configuration_options = {
+	{
+		name = "settings_version",
+		label = zheng("设置版本", "Settings Version"),
+		hover = zheng("旧设置将在 6.0 移除", "The old settings will be removed in 6.0."),
+		options = {
+			{ description = zheng("旧设置", "Old"), data = "old" },
+			{ description = zheng("新设置", "New"), data = "new" },
+		},
+		default = "old",
+	},
+	AddTitle(zheng("新设置：滤镜", "New: Filters")),
+	{
+		name = "global_filter",
+		label = zheng("全局滤镜", "Global Filter"),
+		hover = zheng("正常视觉下的滤镜", "The filter for normal vision."),
+		options = {
+			{ description = zheng("当前季节", "Current Season"), data = "season" },
+			{ description = zheng("无滤镜", "No Filter"), data = "none" },
+		},
+		default = "season",
+	},
+	{
+		name = "moggles_filter",
+		label = zheng("鼹鼠帽滤镜", "Moggles Filter"),
+		options = {
+			{ description = zheng("无滤镜", "No Filter"), data = "none" },
+			{
+				description = zheng("白天提醒", "Daytime Reminder"),
+				hover = zheng("无滤镜，但白天和满月保留白屏，提醒你摘下", "No filter, but day and full moon stay white to remind you to take them off."),
+				data = "remind",
+			},
+			GLOBAL_FILTER,
+			KEEP,
+		},
+		default = "none",
+	},
+	{
+		name = "ghost_filter",
+		label = zheng("灵魂视觉滤镜", "Ghost Vision Filter"),
+		hover = zheng("包括夜影万金油", "Includes Nightshade Nostrum."),
+		options = global_or_keep,
+		default = "global",
+	},
+	{
+		name = "nightberry_vision",
+		label = zheng("夜莓滤镜", "Nightberry Filter"),
+		hover = zheng("包括覆盖层和循环音效", "Includes its overlay and looping sound."),
+		options = global_or_keep,
+		default = "global",
+	},
+	{
+		name = "woodie_filter",
+		label = zheng("伍迪变身滤镜", "Woodie's Wereform Filter"),
+		options = global_or_keep,
+		default = "keep",
+	},
+	AddTitle(zheng("新设置：理智效果", "New: Sanity Effects")),
+	{
+		name = "insanity_effects",
+		label = zheng("低理智与启蒙画面", "Insanity and Enlightenment Visuals"),
+		hover = zheng("包括调色和画面扭曲", "Includes color filters and screen distortion."),
+		options = remove_or_keep,
+		default = "remove",
+	},
+	{
+		name = "insanity_border",
+		label = zheng("低理智边框", "Insanity Border"),
+		options = remove_or_keep,
+		default = "remove",
+	},
+	{
+		name = "insanity_sound",
+		label = zheng("低理智声音", "Insanity Sounds"),
+		options = remove_or_keep,
+		default = "remove",
+	},
+	{
+		name = "enlightenment_sound",
+		label = zheng("启蒙声音", "Enlightenment Sounds"),
+		options = remove_or_keep,
+		default = "remove",
+	},
+	AddTitle(zheng("新设置：装备覆盖层", "New: Gear Overlays")),
+	{
+		name = "rose_glasses_overlay",
+		label = zheng("玫瑰色眼镜", "Rose-Colored Glasses"),
+		options = remove_or_keep,
+		default = "remove",
+	},
+	{
+		name = "goggles_overlay",
+		label = zheng("护目镜", "Goggles"),
+		hover = zheng("包括沙漠护目镜、星象护目镜等，保留风暴效果", "Includes Desert Goggles, Astroggles, and others; storms still show."),
+		options = remove_or_keep,
+		default = "keep",
+	},
+	{
+		name = "scrap_monocle_overlay",
+		label = zheng("视界扩展器", "Horizon Expandinator"),
+		options = remove_or_keep,
+		default = "keep",
+	},
+	{
+		name = "inspectacles_overlay",
+		label = zheng("检查专用镜", "Inspectacles"),
+		hover = zheng("保留方向提示", "The direction ping still shows."),
+		options = remove_or_keep,
+		default = "keep",
+	},
+	{
+		name = "gardeneer_overlay",
+		label = zheng("高级耕作先驱帽", "Premier Gardeneer Hat"),
+		options = remove_or_keep,
+		default = "keep",
+	},
+	AddTitle(zheng("旧设置", "Old Settings")),
 	{
 		name = "keep_hud_ui",
 		label = zheng("保留低SAN的花纹UI", "Keep HUD UI at Low Sanity"),

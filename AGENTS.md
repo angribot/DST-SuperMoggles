@@ -14,11 +14,22 @@ Name game and mod content by its in-game string in the language you are writing,
 
 This is a client-only mod: it changes only what the local player sees and hears.
 
-- `modinfo.lua`: one entry in `configuration_options` per filter, overlay, or sound the player can remove.
-- `modmain.lua`: the hooks each option enables.
-- `upvalueutil.lua`: `UpvalueUtil`, which reads and replaces locals captured by vanilla functions.
+- `modinfo.lua`: one entry in `configuration_options` per filter, sanity effect, or gear overlay. `README.md` lists the new settings; keep it in step.
+- `main/filters.lua`: picks the filter for each vision state. Removing a state's filter returns to the Global Filter.
+- `main/insanity.lua`: insanity and enlightenment visuals, border, and sounds.
+- `main/overlays.lua`: gear overlays.
 
-Hooks through `UpvalueUtil` depend on the names of vanilla locals, and a renamed local disables the hook with only a log line. After a game update, check that each name passed to `UpvalueUtil` still exists in the vanilla file it targets.
+Leave alone what tells the player about the game: storms, damage and temperature overlays, night vision brightness, and the stage play blackout.
+
+## Old settings
+
+`settings_version` picks between the new settings and the old ones from 5.3.1. Until 6.0 removes them:
+
+- `main/legacy.lua` and `main/upvalueutil.lua` run the old settings. Fix only crashes there; new features go to the new settings.
+- `main/migration.lua` offers to convert the old settings each time the player enters a world from the main menu.
+- `UpvalueUtil` depends on the names of vanilla locals, and a renamed local disables the hook with only a log line. After a game update, check that each name passed to it still exists in the vanilla file it targets.
+
+6.0 removes these files, the `settings_version` option, and the options under Old Settings, with no fallback for players who have not migrated.
 
 ## Implementation
 
