@@ -29,7 +29,8 @@ description = zheng("版本: ", "Version: ")
 	.. changelog
 	.. "\n"
 	.. zheng("“移除鼹鼠帽滤镜和其他一些阴间滤镜.”", '"Removes colorcubes for Moggles and Ghost Vision."')
--- api_version = 10
+
+api_version = 10
 dst_compatible = true
 client_only_mod = true
 
