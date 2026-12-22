@@ -11,30 +11,30 @@ author = zheng("秋一，秃妮", "Civi, Tony")
 name = zheng("超级鼹鼠帽滤镜", "Super Moggles")
 changelog = zheng(
 	[[
-- 新增【设置版本】，旧设置将在 6.0 移除
-- 从主菜单进入世界时可以一键迁移旧设置
-- 新设置【全局滤镜】可选当前季节或无滤镜
-- 【季节滤镜全局为秋季】迁移后改为无滤镜，画面稍暗
-- 新设置【鼹鼠帽滤镜】支持跟随全局滤镜
-- 新设置【灵魂视觉滤镜】包括夜影万金油
-- 新设置【夜莓滤镜】移除滤镜、覆盖层和循环音效
-- 新设置【伍迪变身滤镜】
-- 新设置【低理智与启蒙画面】可以保留原版效果
-- 新设置【启蒙声音】包括进入启蒙时的提示音
-- 新设置支持移除护目镜、视界扩展器、检查专用镜和高级耕作先驱帽的覆盖层
+- 新选项【设置版本】可切换新旧设置
+- 支持一键迁移旧设置
+- 新选项【全局滤镜】
+- 【季节滤镜全局为秋季】迁移为无滤镜
+- 【鼹鼠帽滤镜】可跟随全局滤镜
+- 【灵魂视觉滤镜】支持夜影万金油
+- 【夜莓滤镜】现在也会移除调色和循环音效
+- 新选项【伍迪变身滤镜】
+- 新选项【低理智与启蒙画面】
+- 【启蒙声音】现在也会移除进入启蒙的提示音
+- 新选项【护目镜】、【视界扩展器】、【检查专用镜】和【高级耕作先驱帽】
 ]],
 	[[
-- New setting: Settings Version; the old settings will be removed in 6.0
-- Migrate the old settings in one click when entering a world from the main menu
-- New setting: Global Filter, either the current season's or none
-- Autumn CC Only migrates to no filter, which looks slightly darker
-- New setting: Moggles Filter can follow the Global Filter
-- New setting: Ghost Vision Filter includes Nightshade Nostrum
-- New setting: Nightberry Filter removes the filter, overlay, and looping sound
-- New setting: Woodie's Wereform Filter
-- New setting: Insanity and Enlightenment Visuals can stay vanilla
-- New setting: Enlightenment Sounds includes the sound when enlightenment starts
-- New settings remove the overlays of goggles, the Horizon Expandinator, Inspectacles, and the Premier Gardeneer Hat
+- New option: Settings Version switches between the old and new settings
+- Support migrating the old settings in one click
+- New option: Global Filter
+- Autumn CC Only migrates to no filter
+- Moggles Filter can follow the Global Filter
+- Ghost Vision Filter supports Nightshade Nostrum
+- Nightberry Filter now also removes the color filter and looping sound
+- New option: Woodie's Wereform Filter
+- New option: Insanity and Enlightenment Visuals
+- Enlightenment Sounds now also removes the sound of becoming enlightened
+- New options: Goggles, Horizon Expandinator, Inspectacles, and Premier Gardeneer Hat
 ]]
 )
 description = zheng("版本: ", "Version: ")
