@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+LINT="$(git rev-parse --show-toplevel)/.lint"
+"$LINT/check-lua"
+"$LINT/check-changelog"
+"$LINT/check-comments"

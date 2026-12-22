@@ -1,0 +1,5 @@
+.manifest
+.DS_Store
+*.code-workspace
+.luarc.json
+.emmyrc.json
