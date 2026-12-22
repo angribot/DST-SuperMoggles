@@ -1,5 +1,5 @@
 if GetModConfigData("insanity_effects") == "remove" then
-	-- Vanilla components/colourcube.lua:OnUpdate (768736): the fisheye intensity it sets is at most FISHEYE_INTENSITY_MAX, a local
+	-- Vanilla components/colourcube.lua:self:OnUpdate (768736): the fisheye intensity it sets is at most FISHEYE_INTENSITY_MAX, a local
 	local FISHEYE_INTENSITY_MAX = 0.01
 
 	AddComponentPostInit("colourcube", function(self)

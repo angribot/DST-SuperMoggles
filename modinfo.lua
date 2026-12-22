@@ -119,7 +119,7 @@ configuration_options = {
 		default = "global",
 	},
 	{
-		name = "nightberry_vision",
+		name = "nightberry_filter",
 		label = zheng("夜莓滤镜", "Nightberry Filter"),
 		hover = zheng("包括覆盖层和循环音效", "Includes its overlay and looping sound."),
 		options = global_or_keep,

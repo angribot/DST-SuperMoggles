@@ -15,11 +15,11 @@ Name game and mod content by its in-game string in the language you are writing,
 This is a client-only mod: it changes only what the local player sees and hears.
 
 - `modinfo.lua`: one entry in `configuration_options` per filter, sanity effect, or gear overlay. `README.md` lists the new settings; keep it in step.
-- `main/filters.lua`: picks the filter for each vision state. Removing a state's filter returns to the Global Filter.
+- `main/filters.lua`: picks the filter for each vision state. A state's Global Filter value returns to normal vision, whose filter the Global Filter option sets; only Moggles can also drop the filter altogether.
 - `main/insanity.lua`: insanity and enlightenment visuals, border, and sounds.
 - `main/overlays.lua`: gear overlays.
 
-Leave alone what tells the player about the game: storms, damage and temperature overlays, night vision brightness, and the stage play blackout.
+Leave alone what tells the player about the game: storm overlays, damage and temperature overlays, night vision brightness, and the stage play blackout.
 
 ## Old settings
 

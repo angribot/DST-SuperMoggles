@@ -18,13 +18,18 @@ local REMINDER_COLOURCUBES = {
 	full_moon = MOGGLES_DAY,
 }
 
+local FILTER_COLOURCUBES = {
+	none = NO_FILTER_COLOURCUBES,
+	remind = REMINDER_COLOURCUBES,
+}
+
 local GLOBAL_FILTER = GetModConfigData("global_filter")
 local MOGGLES_FILTER = GetModConfigData("moggles_filter")
 local GHOST_FILTER = GetModConfigData("ghost_filter")
 
 local CUSTOM_FILTERS = {
 	[ColourCube("ghost_cc")] = GHOST_FILTER,
-	[ColourCube("nightvision_fruit_cc")] = GetModConfigData("nightberry_vision"),
+	[ColourCube("nightvision_fruit_cc")] = GetModConfigData("nightberry_filter"),
 	[ColourCube("beaver_vision_cc")] = GetModConfigData("woodie_filter"),
 }
 
@@ -51,7 +56,7 @@ AddComponentPostInit("playervision", function(self)
 
 		local ghostvision, overridecctable, blendcctable, nonightvisioncc = self.ghostvision, self.overridecctable, self.blendcctable, self.nonightvisioncc
 		self.ghostvision = false
-		self.overridecctable = filter == "none" and NO_FILTER_COLOURCUBES or filter == "remind" and REMINDER_COLOURCUBES or nil
+		self.overridecctable = FILTER_COLOURCUBES[filter]
 		self.blendcctable = nil
 		self.nonightvisioncc = true
 		UpdateCCTable(self)

@@ -10,8 +10,6 @@ local function zheng(zh, en)
 	return (locale == "zh" or locale == "zht") and zh or en
 end
 
-local TITLE = zheng("超级鼹鼠帽滤镜", "Super Moggles")
-
 local function RemoveOrKeep(remove)
 	return remove and "remove" or "keep"
 end
@@ -32,7 +30,7 @@ local function GetNewSettings()
 		global_filter = GetModConfigData("autumn_cc_only") and "none" or "season",
 		moggles_filter = MOGGLES_FILTERS[GetModConfigData("molehat_vision")],
 		ghost_filter = GlobalOrKeep(GetModConfigData("ghost_vision")),
-		nightberry_vision = GlobalOrKeep(GetModConfigData("ancientfruit_vision")),
+		nightberry_filter = GlobalOrKeep(GetModConfigData("ancientfruit_vision")),
 		insanity_border = RemoveOrKeep(not GetModConfigData("keep_hud_ui")),
 		insanity_sound = RemoveOrKeep(GetModConfigData("insane_noise")),
 		enlightenment_sound = RemoveOrKeep(GetModConfigData("lunacy_noise")),
@@ -45,7 +43,7 @@ local function Close()
 end
 
 local function ShowDone()
-	TheFrontEnd:PushScreen(PopupDialogScreen(TITLE, zheng("迁移完成，下次进入世界时生效。", "Done. Takes effect the next time you enter a world."), {
+	TheFrontEnd:PushScreen(PopupDialogScreen(modinfo.name, zheng("迁移完成，下次进入世界时生效。", "Done. Takes effect the next time you enter a world."), {
 		{ text = zheng("好的", "OK"), cb = Close },
 	}))
 end
@@ -65,10 +63,14 @@ end
 
 local function ShowPrompt()
 	TheFrontEnd:PushScreen(
-		PopupDialogScreen(TITLE, zheng("旧设置将在 6.0 移除，是否迁移到新设置？", "The old settings will be removed in 6.0. Migrate to the new settings?"), {
-			{ text = zheng("立即迁移", "Migrate"), cb = Migrate },
-			{ text = zheng("以后再说", "Later"), cb = Close },
-		})
+		PopupDialogScreen(
+			modinfo.name,
+			zheng("旧设置将在 6.0 移除，是否迁移到新设置？", "The old settings will be removed in 6.0. Migrate to the new settings?"),
+			{
+				{ text = zheng("立即迁移", "Migrate"), cb = Migrate },
+				{ text = zheng("以后再说", "Later"), cb = Close },
+			}
+		)
 	)
 end
 
